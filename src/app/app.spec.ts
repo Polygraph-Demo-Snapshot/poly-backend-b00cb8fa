@@ -52,4 +52,14 @@ describe('app', () => {
     });
     expect(response.headers['access-control-allow-origin']).toBeDefined();
   });
+
+  it('GET /api/title returns the title', async () => {
+    const response = await server.inject({
+      method: 'GET',
+      url: '/api/title',
+    });
+    expect(response.statusCode).toBe(200);
+    const body = JSON.parse(response.body);
+    expect(body.title).toBe('PolyShopping');
+  });
 });
